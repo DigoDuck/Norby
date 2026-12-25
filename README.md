@@ -82,7 +82,7 @@ flowchart LR
 
   Mas ele se sustenta no problema. A carga aqui é I/O-bound no sentido mais literal: cada request de IA fica segundos parado esperando o Gemini responder, e o app ainda conversa com dois bancos. Como roda **uma** instância (ver o rate limit em memória, nas limitações), um worker síncrono preso esperando o LLM é exatamente o gargalo. Async é o que mantém a API atendendo enquanto o modelo pensa.
 
-  O preço foi real e está no código. Sem `django.contrib.auth`, o JWT com rotação de refresh, o hash de senha e o escopo por usuário são código meu. É parte de por que os 523 testes do backend existem.
+  O preço foi real e está no código. Sem `django.contrib.auth`, o JWT com rotação de refresh, o hash de senha e o escopo por usuário são código meu. É parte de por que os 524 testes do backend existem.
 
 - **Saldo persistido, com lock de linha.** O `Wallet.balance` é atualizado por deltas centralizados ([transaction_service.py](backend/app/services/transaction_service.py)) sob `SELECT ... FOR UPDATE`, cobrindo criar, editar, excluir e recorrência sem corrida.
 
@@ -134,7 +134,7 @@ Só que não era um bug, era uma classe de bug: o mesmo erro tinha vazado para q
 
 ## Validação
 
-- **Backend: 523 testes** (pytest + pytest-asyncio). Cobrem auth (registro com consentimento, login com tempo constante, refresh com rotação e detecção de reuso), CRUD de todos os recursos com checagem de posse entre dois usuários, materialização de recorrências, metas, score determinístico, contrato do insight da IA, limites de validação, constraints do banco, rate limit por usuário e observabilidade (request-id). Vários deles são testes de concorrência que abrem transações simultâneas de verdade no Postgres e falham sem os locks. Rodam contra um Postgres real de teste (`norby_test`), com o schema criado e destruído a cada teste. Comando: `pytest` em `backend/`.
+- **Backend: 524 testes** (pytest + pytest-asyncio). Cobrem auth (registro com consentimento, login com tempo constante, refresh com rotação e detecção de reuso), CRUD de todos os recursos com checagem de posse entre dois usuários, materialização de recorrências, metas, score determinístico, contrato do insight da IA, limites de validação, constraints do banco, rate limit por usuário e observabilidade (request-id). Vários deles são testes de concorrência que abrem transações simultâneas de verdade no Postgres e falham sem os locks. Rodam contra um Postgres real de teste (`norby_test`), com o schema criado e destruído a cada teste. Comando: `pytest` em `backend/`.
 - **Frontend: 363 testes** (Vitest + Testing Library). Além do store de auth, dos schemas Zod e dos utilitários, cobrem as páginas contra a API mockada: o Dashboard por plano (free e premium), o filtro por mês e os totais do Extrato, a exclusão de carteira, a busca do topo e as regras do plano Premium. Comando: `npm run test` em `frontend/`.
 - **CI no GitHub Actions** em todo PR para a `main`: no backend, confere os locks de dependência, se as migrations batem com os models, roda o pytest e o pip-audit; no frontend, roda ESLint, Vitest e build, com `npm audit`. A `main` faz deploy automático (Vercel e Railway), então o CI é a última parada antes da produção.
 

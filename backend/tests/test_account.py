@@ -106,6 +106,29 @@ async def test_delete_account_wipes_postgres_and_mongo(make_auth_client, client,
     assert login.status_code == 401
 
 
+@pytest.mark.asyncio
+async def test_delete_account_also_removes_the_failed_login_counter(
+    make_auth_client, client, db_session, mongo
+):
+    # login_throttles não tem vínculo com a conta: a cascata não chega lá.
+    from sqlalchemy import select
+    from app.models.sql_models import LoginThrottle
+    from app.services.throttle_service import email_key_hash
+
+    alice = await make_auth_client("Alice")
+    email = (await alice.get("/auth/me")).json()["email"]
+    linha = select(LoginThrottle.id).where(LoginThrottle.key_hash == email_key_hash(email))
+    await client.post("/auth/login", json={"email": email, "password": "senhaerrada1"})
+    assert await db_session.scalar(linha) is not None
+
+    res = await alice.request(
+        "DELETE", "/auth/me", json={"confirm": True, "password": "secret123"}
+    )
+
+    assert res.status_code == 204
+    assert await db_session.scalar(linha) is None
+
+
 async def _dar_assinatura(client, db_session, ac, subscription_id="sub_1"):
     """Marca o usuário autenticado como assinante, direto no banco."""
     from sqlalchemy import select

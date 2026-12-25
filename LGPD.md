@@ -14,6 +14,7 @@ Controlador: **Norby** · Contato do titular: `privacidade@norby.com.br`
 | Senha (hash `bcrypt_sha256`; hashes `bcrypt` antigos migram no próximo login) | PostgreSQL `users.password_hash` | Autenticação | Execução de contrato (V) |
 | Aceite dos termos (timestamp) | PostgreSQL `users.privacy_accepted_at` | Prova do consentimento | Cumprimento de obrigação legal (II) |
 | Refresh tokens (hash) | PostgreSQL `refresh_tokens` | Manter sessão / segurança | Execução de contrato (V) + legítimo interesse na segurança (IX) |
+| Tentativas de login erradas (HMAC do e-mail, contagem, horário) | PostgreSQL `login_throttles` | Segurança do login | Legítimo interesse (IX) |
 | Carteiras, transações, recorrentes, metas, transferências entre carteiras | PostgreSQL | Funcionalidade do organizador | Execução de contrato (V) |
 | Mensagens do chat e insights de IA | MongoDB `chat_history`, `ai_insights` | Gerar análises e responder no assistente | **Consentimento** (I) |
 | Foto de perfil | PostgreSQL `users.photo` | Identificação no app | Execução de contrato (V) |
