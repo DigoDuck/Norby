@@ -222,8 +222,19 @@ class GatewayCancelFailed(Exception):
     service neste repo não conhece HTTP."""
 
 
+async def _ja_terminou(subscription_id: str) -> bool:
+    """Confirma no Stripe. Não conseguir ler conta como "não terminou"."""
+    try:
+        return (await fetch_subscription(subscription_id)).get("status") in STATUS_TERMINAIS
+    except Exception:  # noqa: BLE001 — rede, credencial ou 4xx do Stripe
+        return False
+
+
 async def cancel_subscription(subscription_id: str) -> None:
-    """Cancela a assinatura no Stripe.
+    """Cancela a assinatura no Stripe. Já terminada conta como cancelada.
+
+    O Stripe responde erro a quem cancela de novo, e esse erro prendia a conta
+    de quem já tinha cancelado: a exclusão aborta em qualquer recusa.
 
     Única saída para o Stripe neste ticket, e é ela que os testes stubam. Usa
     a API assíncrona do SDK em vez de `asyncio.to_thread`: a versão síncrona
@@ -234,7 +245,8 @@ async def cancel_subscription(subscription_id: str) -> None:
             subscription_id, api_key=_chave(), stripe_version=STRIPE_API_VERSION
         )
     except Exception as erro:  # noqa: BLE001 — rede, credencial ou 4xx do Stripe
-        raise GatewayCancelFailed(str(erro)) from erro
+        if not await _ja_terminou(subscription_id):
+            raise GatewayCancelFailed(str(erro)) from erro
 
 
 # --- Reconciliação preguiçosa (issue #48) ------------------------------------
