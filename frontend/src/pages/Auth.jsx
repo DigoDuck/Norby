@@ -303,7 +303,7 @@ export default function Auth() {
                 </strong>{" "}
                 Já tem conta? Entre e exporte seus dados antes disso. Em {FIM_DOS_DADOS}{" "}
                 todas as contas serão apagadas. Prazos e contato nos{" "}
-                <Link to="/termos" className="text-accent underline underline-offset-2">
+                <Link to="/termos" className="font-medium underline underline-offset-2">
                   Termos de Uso
                 </Link>
                 .

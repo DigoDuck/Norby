@@ -110,7 +110,7 @@ export default function AppLayout() {
               className="mb-4 rounded-xl border border-accent/20 bg-accent/10 p-3 text-sm text-content"
             >
               <strong className="font-semibold">O Norby sai do ar em {FIM_DO_APP}.</strong>{" "}
-              <Link to="/settings?aba=privacidade" className="text-accent underline underline-offset-2">
+              <Link to="/settings?aba=privacidade" className="font-medium underline underline-offset-2">
                 Exporte seus dados
               </Link>{" "}
               antes disso. Em {FIM_DOS_DADOS} todas as contas serão apagadas.
