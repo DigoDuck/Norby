@@ -143,3 +143,22 @@ describe("Política de Privacidade: o que o pagamento acrescentou", () => {
     expect(container.textContent).toContain("art. 33");
   });
 });
+
+// O encerramento muda o que os dois documentos prometem: até quando o serviço
+// existe, até quando dá para pedir os dados e quando eles somem.
+describe("Encerramento: as datas nos documentos legais", () => {
+  it("os Termos dizem o último dia, o prazo dos pedidos e o dia da exclusão", () => {
+    const texto = renderPage(Termos).container.textContent;
+
+    expect(texto).toContain("22/02/2027");
+    expect(texto).toContain("05/03/2027");
+    expect(texto).toContain("22/03/2027");
+  });
+
+  it("a Privacidade diz quando tudo é apagado e nomeia quem envia os e-mails", () => {
+    const texto = renderPage(Privacidade).container.textContent;
+
+    expect(texto).toContain("22/03/2027");
+    expect(texto).toContain("Brevo");
+  });
+});

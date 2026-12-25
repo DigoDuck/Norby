@@ -6,6 +6,7 @@ import { z } from "zod";
 import { authApi } from "../api/auth";
 import { useAuthStore } from "@/store/authStore";
 import { apiErrorMessage } from "@/lib/utils";
+import { avisoNoAr, FIM_DO_APP, FIM_DOS_DADOS } from "@/lib/encerramento";
 import { Button } from "../components/ui/button";
 import { Input } from "../components/ui/input";
 import {
@@ -290,37 +291,55 @@ export default function Auth() {
             </div>
 
             {/* Alternância de modo: são botões pressionáveis, não abas com
-                painéis navegáveis por teclado. */}
-            <div
-              role="group"
-              aria-label="Entrar ou cadastrar"
-              className="relative mt-7 flex gap-1 rounded-full bg-line/[0.06] p-1"
-            >
-              {/* Pílula de tinta que desliza para o modo escolhido: a troca
-                  vira movimento, não um salto de cor. */}
-              <span
-                aria-hidden="true"
-                className="absolute inset-y-1 left-1 w-[calc(50%-6px)] rounded-full bg-content transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
-                style={{ transform: mode === "register" ? "translateX(calc(100% + 4px))" : "none" }}
-              />
-              {["login", "register"].map((m) => (
-                <button
-                  key={m}
-                  type="button"
-                  aria-pressed={mode === m}
-                  onClick={() => setMode(m)}
-                  className={`relative z-10 flex-1 rounded-full py-2.5 text-sm font-semibold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-focus-offset ${
-                    mode === m
-                      ? // A aba já selecionada não ganha hover: clicar nela não
-                        // faz nada, e prometer resposta seria mentira.
-                        "text-bg-base"
-                      : "text-content-2 hover:text-content"
-                  }`}
-                >
-                  {m === "login" ? "Entrar" : "Cadastrar"}
-                </button>
-              ))}
-            </div>
+                painéis navegáveis por teclado. Some no encerramento, quando só
+                resta entrar. */}
+            {avisoNoAr() ? (
+              <p
+                role="note"
+                className="mt-7 rounded-xl border border-accent/20 bg-accent/10 p-3 text-sm text-content"
+              >
+                <strong className="font-semibold">
+                  O Norby sai do ar em {FIM_DO_APP} e não aceita novas contas.
+                </strong>{" "}
+                Já tem conta? Entre e exporte seus dados antes disso. Em {FIM_DOS_DADOS}{" "}
+                todas as contas serão apagadas. Prazos e contato nos{" "}
+                <Link to="/termos" className="text-accent underline underline-offset-2">
+                  Termos de Uso
+                </Link>
+                .
+              </p>
+            ) : (
+              <div
+                role="group"
+                aria-label="Entrar ou cadastrar"
+                className="relative mt-7 flex gap-1 rounded-full bg-line/[0.06] p-1"
+              >
+                {/* Pílula de tinta que desliza para o modo escolhido: a troca
+                    vira movimento, não um salto de cor. */}
+                <span
+                  aria-hidden="true"
+                  className="absolute inset-y-1 left-1 w-[calc(50%-6px)] rounded-full bg-content transition-transform duration-300 ease-[cubic-bezier(0.22,1,0.36,1)]"
+                  style={{ transform: mode === "register" ? "translateX(calc(100% + 4px))" : "none" }}
+                />
+                {["login", "register"].map((m) => (
+                  <button
+                    key={m}
+                    type="button"
+                    aria-pressed={mode === m}
+                    onClick={() => setMode(m)}
+                    className={`relative z-10 flex-1 rounded-full py-2.5 text-sm font-semibold transition-colors duration-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-focus focus-visible:ring-offset-2 focus-visible:ring-offset-focus-offset ${
+                      mode === m
+                        ? // A aba já selecionada não ganha hover: clicar nela não
+                          // faz nada, e prometer resposta seria mentira.
+                          "text-bg-base"
+                        : "text-content-2 hover:text-content"
+                    }`}
+                  >
+                    {m === "login" ? "Entrar" : "Cadastrar"}
+                  </button>
+                ))}
+              </div>
+            )}
 
             {senhaRedefinida && (
               <div

@@ -1,6 +1,8 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 
+import { FIM_DO_APP, FIM_DOS_DADOS, FIM_DOS_PEDIDOS } from "@/lib/encerramento";
+
 export default function Privacidade() {
   return (
     <div className="min-h-screen bg-bg-base px-4 py-8 text-content sm:py-12">
@@ -17,7 +19,7 @@ export default function Privacidade() {
             Política de Privacidade
           </h1>
           <p className="mt-2 text-sm text-content-3">
-            Última atualização: 05/09/2026
+            Última atualização: 25/12/2026
           </p>
 
           <section>
@@ -65,8 +67,9 @@ export default function Privacidade() {
               Não vendemos seus dados. Eles são compartilhados apenas com
               provedores necessários ao funcionamento do serviço, na condição de
               operadores e estritamente para as finalidades acima: a infraestrutura
-              de hospedagem, o provedor de IA (Google Gemini) e, se você assinar, a{" "}
-              <strong>Stripe</strong> para processar o pagamento. Esses provedores
+              de hospedagem, a <strong>Brevo</strong>, que envia os e-mails do Norby
+              e recebe o seu endereço, o provedor de IA (Google Gemini) e, se você
+              assinar, a <strong>Stripe</strong> para processar o pagamento. Esses provedores
               ficam fora do Brasil, então há transferência internacional de dados,
               feita nos termos do art. 33 da LGPD e limitada ao necessário para
               prestar o serviço.
@@ -105,7 +108,7 @@ export default function Privacidade() {
             </h2>
             <p className="leading-relaxed text-content-2">A LGPD garante a você, entre outros direitos:</p>
             <ul className="mt-3 list-disc space-y-1 pl-5 leading-relaxed text-content-2">
-              <li><strong>Acesso e portabilidade:</strong> exporte uma cópia completa dos seus dados em <em>Configurações → Privacidade e dados → Exportar meus dados</em>.</li>
+              <li><strong>Acesso e portabilidade:</strong> exporte uma cópia completa dos seus dados em <em>Configurações → Privacidade e dados → Exportar meus dados</em> antes de {FIM_DO_APP}, quando o Norby sai do ar. Depois disso, peça pelo e-mail da seção 8 até {FIM_DOS_PEDIDOS}.</li>
               <li><strong>Exclusão:</strong> apague definitivamente sua conta e todos os dados em <em>Configurações → Excluir minha conta</em>. A remoção é real, nos bancos PostgreSQL e MongoDB.</li>
               <li><strong>Correção:</strong> atualize seu nome e e-mail em <em>Configurações → Perfil</em>.</li>
             </ul>
@@ -116,12 +119,20 @@ export default function Privacidade() {
               7. Retenção
             </h2>
             <p className="leading-relaxed text-content-2">
-              Seus dados são mantidos enquanto sua conta existir. Ao excluir a
-              conta, eles são apagados de forma definitiva e não podem ser
+              Seus dados são mantidos enquanto sua conta existir e, no máximo, até{" "}
+              <strong>{FIM_DOS_DADOS}</strong>, quando o Norby apaga todas as contas.
+              Ao excluir a conta, eles são apagados de forma definitiva e não podem ser
               recuperados. Excluir a conta apaga o que está do nosso lado, incluindo
               os identificadores da seção 5; o registro dos pagamentos já feitos
               permanece com a Stripe pelo prazo que a legislação fiscal e financeira
               exige dela, o que está fora do nosso controle.
+            </p>
+            <p className="mt-3 leading-relaxed text-content-2">
+              Depois do encerramento guardamos só comprovantes, para cumprir a lei ou
+              nos defender em um processo: os pagamentos recebidos, o envio do aviso
+              de encerramento e as ações feitas pela administração sobre uma conta.
+              Eles podem trazer o seu e-mail, mas nunca lançamentos, saldos ou
+              conversas.
             </p>
           </section>
 

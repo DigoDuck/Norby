@@ -34,6 +34,10 @@ significa "aceite não registrado", nunca "aceitou"**.
   para ler os lançamentos. O arquivo não é guardado pelo Norby nem entra no
   histórico da conversa. Junto vai o nome cadastrado do titular da conta, só
   para distinguir transferências entre contas próprias.
+- **Brevo (e-mail transacional):** recebe o endereço do destinatário e o texto da
+  recuperação de senha, do aviso de troca de e-mail e do aviso de encerramento.
+- **Stripe (pagamento):** recebe os dados de quem assina, digitados no ambiente
+  dela. O Norby guarda só identificadores e datas.
 - **Infraestrutura de hospedagem** (banco e backend): processamento necessário à
   prestação do serviço.
 
@@ -55,8 +59,13 @@ goals/transferências/refresh_tokens garante que nada fica órfão). Ver
 
 ## 4. Retenção
 
-Dados retidos enquanto a conta existir. Após a exclusão, não há backup de
+Dados retidos enquanto a conta existir e, no máximo, até 22/03/2027, quando o
+encerramento apaga todas as contas. Após a exclusão, não há backup de
 recuperação no escopo atual do projeto.
+
+Depois do encerramento ficam só comprovantes, cifrados e fora do ar: relatórios
+da Stripe, log de envio do aviso e a tabela `admin_actions`. As datas do
+encerramento vivem em `frontend/src/lib/encerramento.js`.
 
 ## 5. Pendências conhecidas (futuro)
 

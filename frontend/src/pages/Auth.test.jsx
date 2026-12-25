@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemoryRouter } from "react-router-dom";
 
 import { authApi } from "@/api/auth";
@@ -15,8 +15,31 @@ function renderAuth() {
 }
 
 describe("Auth", () => {
+  // Data fixa: a partir de 11/01/2027 a tela fecha o cadastro sozinha, e os
+  // testes dele quebrariam no calendário, não no código.
   beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-25T12:00:00-03:00"));
     useAuthStore.getState().logout();
+  });
+  afterEach(() => vi.useRealTimers());
+
+  it("fecha o cadastro e avisa o encerramento a partir de 11/01/2027", () => {
+    vi.setSystemTime(new Date("2027-01-11T00:00:00-03:00"));
+    renderAuth();
+
+    expect(screen.getByRole("note")).toHaveTextContent("22/02/2027");
+    expect(screen.queryByRole("button", { name: "Cadastrar" })).not.toBeInTheDocument();
+    // Entrar continua: é por aqui que a pessoa chega aos próprios dados.
+    expect(screen.getByRole("button", { name: "Entrar" })).toHaveAttribute("type", "submit");
+  });
+
+  it("mantém o cadastro aberto até a véspera do aviso", () => {
+    vi.setSystemTime(new Date("2027-01-10T23:59:59-03:00"));
+    renderAuth();
+
+    expect(screen.queryByRole("note")).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Cadastrar" })).toBeInTheDocument();
   });
 
   it("mantém rótulos acessíveis e associa os erros aos campos inválidos", async () => {

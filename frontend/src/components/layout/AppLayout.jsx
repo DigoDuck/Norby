@@ -1,9 +1,10 @@
 import { useEffect } from "react";
-import { Outlet, useLocation } from "react-router-dom";
+import { Link, Outlet, useLocation } from "react-router-dom";
 import { recurringApi } from "@/api/recurring";
 import { accountApi } from "@/api/account";
 import { authApi } from "@/api/auth";
 import { useAuthStore } from "@/store/authStore";
+import { avisoNoAr, FIM_DO_APP, FIM_DOS_DADOS } from "@/lib/encerramento";
 import Sidebar from "./Sidebar";
 import MobileNav from "./MobileNav";
 
@@ -101,6 +102,21 @@ export default function AppLayout() {
           tabIndex={-1}
           className="flex-1 overflow-y-auto px-4 pt-16 pb-4 focus:outline-none lg:px-6 lg:pt-5 lg:pb-5"
         >
+          {/* Fora do /ai: o chat ocupa a altura toda da tela, e a faixa
+              empurraria o campo de mensagem para baixo da dobra. */}
+          {avisoNoAr() && pathname !== "/ai" && (
+            <p
+              role="note"
+              className="mb-4 rounded-xl border border-accent/20 bg-accent/10 p-3 text-sm text-content"
+            >
+              <strong className="font-semibold">O Norby sai do ar em {FIM_DO_APP}.</strong>{" "}
+              <Link to="/settings?aba=privacidade" className="text-accent underline underline-offset-2">
+                Exporte seus dados
+              </Link>{" "}
+              antes disso. Em {FIM_DOS_DADOS} todas as contas serão apagadas.
+            </p>
+          )}
+
           {/* key pela rota: cada troca de página entra com o fade curto. */}
           <div key={pathname} className="motion-page">
             <Outlet />

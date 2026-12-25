@@ -2,6 +2,12 @@ import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 
 import { PRECO_MENSAL } from "@/lib/plano";
+import {
+  FIM_DO_APP,
+  FIM_DO_CADASTRO,
+  FIM_DOS_DADOS,
+  FIM_DOS_PEDIDOS,
+} from "@/lib/encerramento";
 
 /**
  * Identidade do fornecedor: vem do BUILD, não do código.
@@ -51,7 +57,7 @@ export default function Termos() {
             Termos de Uso
           </h1>
           <p className="mt-2 text-sm text-content-3">
-            Última atualização: 05/09/2026
+            Última atualização: 25/12/2026
           </p>
 
           <section>
@@ -125,7 +131,10 @@ export default function Termos() {
             <ul className="list-disc space-y-1 pl-5 leading-relaxed text-content-2">
               <li>Você é responsável por manter a confidencialidade da sua senha.</li>
               <li>Os dados que você registra devem ser seus e verdadeiros.</li>
-              <li>Você pode exportar seus dados ou excluir a conta a qualquer momento, nas Configurações.</li>
+              <li>
+                Você pode exportar seus dados ou excluir a conta a qualquer momento,
+                nas Configurações, enquanto o Norby estiver no ar (veja a seção 13).
+              </li>
             </ul>
           </section>
 
@@ -226,7 +235,8 @@ export default function Termos() {
             </h2>
             <p className="leading-relaxed text-content-2">
               <strong>Cancelar não apaga nada.</strong> Sua conta volta a ser
-              gratuita e todo o histórico continua lá. A inteligência artificial
+              gratuita e todo o histórico continua lá, até o encerramento descrito
+              na seção 13. A inteligência artificial
               deixa de responder no vencimento; as carteiras que excedem o limite do
               plano gratuito seguem abertas por mais{" "}
               <strong>72 horas</strong> e, depois disso, ficam somente leitura, sem
@@ -264,7 +274,36 @@ export default function Termos() {
 
           <section>
             <h2 className="mb-3 mt-8 text-lg font-semibold text-content">
-              13. Contato
+              13. Encerramento do Norby
+            </h2>
+            <p className="leading-relaxed text-content-2">
+              O Norby vai ser encerrado, nestas datas:
+            </p>
+            <ul className="mt-3 list-disc space-y-1 pl-5 leading-relaxed text-content-2">
+              <li>
+                <strong>{FIM_DO_CADASTRO}:</strong> paramos de aceitar novas contas e
+                de vender o Premium. Quem já tem conta continua usando o Norby sem
+                pagar nada.
+              </li>
+              <li>
+                <strong>{FIM_DO_APP}:</strong> o aplicativo sai do ar. Exporte seus
+                dados antes, em{" "}
+                <em>Configurações → Privacidade e dados → Exportar meus dados</em>.
+              </li>
+              <li>
+                <strong>{FIM_DOS_PEDIDOS}:</strong> último dia para pedir uma cópia
+                dos seus dados pelo e-mail da seção 2, se você não exportou a tempo.
+              </li>
+              <li>
+                <strong>{FIM_DOS_DADOS}:</strong> todas as contas e todos os
+                lançamentos, metas e conversas são apagados, sem volta.
+              </li>
+            </ul>
+          </section>
+
+          <section>
+            <h2 className="mb-3 mt-8 text-lg font-semibold text-content">
+              14. Contato
             </h2>
             <p className="leading-relaxed text-content-2">
               Dúvidas, cancelamento e reembolso pelo e-mail{" "}
