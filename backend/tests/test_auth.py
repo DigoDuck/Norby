@@ -65,6 +65,22 @@ async def test_register_duplicate_email_400(client):
 
 
 @pytest.mark.asyncio
+async def test_closed_signup_refuses_new_accounts_and_keeps_login(client, monkeypatch):
+    await client.post("/auth/register", json=REG)
+    monkeypatch.setattr(get_settings(), "signup_enabled", False)
+
+    novo = await client.post("/auth/register", json={**REG, "email": "bob@test.com"})
+    assert novo.status_code == 403
+    # Nada foi criado: a conta recusada não consegue entrar.
+    bob = await client.post("/auth/login", json={"email": "bob@test.com", "password": REG["password"]})
+    assert bob.status_code == 401
+
+    # Quem já tem conta precisa entrar para exportar os dados.
+    alice = await client.post("/auth/login", json={"email": REG["email"], "password": REG["password"]})
+    assert alice.status_code == 200
+
+
+@pytest.mark.asyncio
 async def test_login_ok(client):
     await client.post("/auth/register", json=REG)
     res = await client.post(

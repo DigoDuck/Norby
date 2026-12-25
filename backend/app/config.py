@@ -116,6 +116,10 @@ class Settings(BaseSettings):
     # lugar não dá pra esquecer, oito dão.
     paywall_enabled: bool = False
 
+    # Encerramento do serviço: `false` recusa conta nova. Login, exportação e
+    # exclusão continuam, porque quem já tem conta ainda precisa deles.
+    signup_enabled: bool = True
+
     # hide_input_in_errors: por padrão o Pydantic ecoa o valor recebido na
     # mensagem de erro. Sem isso, um SECRET_KEY de produção curto demais
     # aparece em texto puro no log do Railway quando o boot falha na
