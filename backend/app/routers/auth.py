@@ -120,6 +120,9 @@ async def register(
     payload: UserRegister,
     db: AsyncSession = Depends(get_db),
 ): # Usa o pydantic dos schemas para validar email e senha
+    if not settings.signup_enabled:
+        raise HTTPException(status_code=403, detail="O Norby não aceita novas contas.")
+
     retry_after = await check_throttle(payload.email, db)
     if retry_after is not None:
         raise _throttled(retry_after)
