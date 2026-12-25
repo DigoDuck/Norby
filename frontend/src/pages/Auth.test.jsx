@@ -42,6 +42,18 @@ describe("Auth", () => {
     expect(screen.getByRole("button", { name: "Cadastrar" })).toBeInTheDocument();
   });
 
+  it("não prende no cadastro quem estava com a aba aberta desde antes do aviso", () => {
+    vi.setSystemTime(new Date("2027-01-10T23:59:59-03:00"));
+    renderAuth();
+    vi.setSystemTime(new Date("2027-01-11T00:00:00-03:00"));
+
+    // O toque que revela o aviso também some com o botão que voltaria a Entrar.
+    fireEvent.click(screen.getByRole("button", { name: "Cadastrar" }));
+
+    expect(screen.getByRole("note")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Entrar" })).toHaveAttribute("type", "submit");
+  });
+
   it("mantém rótulos acessíveis e associa os erros aos campos inválidos", async () => {
     const { container } = renderAuth();
 

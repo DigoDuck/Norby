@@ -73,7 +73,7 @@ const benefits = [
   {
     icon: ShieldCheck,
     title: "Seus dados são seus",
-    desc: "Exporte tudo ou exclua a conta quando quiser.",
+    desc: "Exporte seus dados ou exclua a conta.",
   },
 ];
 
@@ -137,7 +137,10 @@ function Reveal({ open, className = "", children }) {
 }
 
 export default function Auth() {
-  const [mode, setMode] = useState("login"); // "login" | "register"
+  const [escolha, setMode] = useState("login"); // "login" | "register"
+  // No encerramento só resta entrar. Quem deixou a aba aberta em "Cadastrar"
+  // ficaria preso lá, porque o botão que volta some junto.
+  const mode = avisoNoAr() ? "login" : escolha;
   const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState(null);
   const [loading, setLoading] = useState(false);
