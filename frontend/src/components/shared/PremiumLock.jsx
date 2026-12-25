@@ -2,11 +2,13 @@ import { createElement } from "react";
 import { Lock } from "lucide-react";
 import { useNavigate } from "react-router-dom";
 import { Button } from "@/components/ui/button";
+import { congelado } from "@/lib/congelado";
 
 /**
  * Estado bloqueado pelo plano, um só para o app inteiro: diz o que o Premium
  * libera e leva à aba Plano das Configurações, onde fica o "Assinar".
  * Substitui recursos que antes apareciam e falhavam em silêncio no gratuito.
+ * Com o app congelado não há venda: o convite vira uma frase, sem botão.
  *
  * `titleAs`: o nível do título no contexto (h1 quando o cadeado é a página
  * inteira, h3 dentro de um card que já tem h2). Leitor de tela navega por
@@ -21,11 +23,15 @@ export default function PremiumLock({ title, text, titleAs = "h3", className = "
       </span>
       <div>
         {createElement(titleAs, { className: "font-semibold text-content" }, title)}
-        <p className="text-sm text-content-2 mt-1 max-w-xs leading-relaxed">{text}</p>
+        <p className="text-sm text-content-2 mt-1 max-w-xs leading-relaxed">
+          {congelado() ? "O Premium não está mais à venda." : text}
+        </p>
       </div>
-      <Button variant="secondary" onClick={() => navigate("/settings?aba=plano")}>
-        Conhecer o plano Premium
-      </Button>
+      {!congelado() && (
+        <Button variant="secondary" onClick={() => navigate("/settings?aba=plano")}>
+          Conhecer o plano Premium
+        </Button>
+      )}
     </div>
   );
 }

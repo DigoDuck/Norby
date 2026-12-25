@@ -51,9 +51,31 @@ function renderCard(plan, { url = "/settings" } = {}) {
 }
 
 beforeEach(() => vi.clearAllMocks());
-afterEach(() => useAuthStore.getState().logout());
+afterEach(() => {
+  vi.unstubAllEnvs();
+  useAuthStore.getState().logout();
+});
 
 describe("PlanCard", () => {
+  it("congelado, não oferece o Premium a quem está no gratuito", () => {
+    vi.stubEnv("PROD", true);
+    renderCard({ ...LIBERADO, ai_allowed: false, wallet_cap_applies: true });
+
+    expect(screen.queryByRole("button", { name: "Assinar" })).not.toBeInTheDocument();
+    expect(screen.queryByText("Plano")).not.toBeInTheDocument();
+  });
+
+  it("congelado, quem já assina continua podendo cancelar", () => {
+    vi.stubEnv("PROD", true);
+    renderCard({
+      ...LIBERADO,
+      premium_until: new Date(Date.now() + 86400000).toISOString(),
+      subscription_status: "active",
+    });
+
+    expect(screen.getByRole("button", { name: "Gerenciar assinatura" })).toBeInTheDocument();
+  });
+
   it("free vê o que o plano Premium libera antes de assinar", () => {
     // Quem chega por "Conhecer o plano Premium" precisa ver o que conhece:
     // só o botão "Assinar" pedia compromisso sem dizer pelo quê.

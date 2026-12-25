@@ -1,5 +1,5 @@
 import { fireEvent, render, screen, waitFor } from "@testing-library/react";
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { MemoryRouter } from "react-router-dom";
 
 import { authApi } from "@/api/auth";
@@ -17,6 +17,16 @@ function renderAuth() {
 describe("Auth", () => {
   beforeEach(() => {
     useAuthStore.getState().logout();
+  });
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("congelado, avisa que não aceita novas contas e só deixa entrar", () => {
+    vi.stubEnv("PROD", true);
+    renderAuth();
+
+    expect(screen.getByRole("note")).toHaveTextContent(/não aceita novas contas/);
+    expect(screen.queryByRole("button", { name: "Cadastrar" })).not.toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Entrar" })).toHaveAttribute("type", "submit");
   });
 
   it("mantém rótulos acessíveis e associa os erros aos campos inválidos", async () => {

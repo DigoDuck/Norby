@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { MemoryRouter } from "react-router-dom";
 
@@ -147,6 +147,26 @@ describe("Settings, subabas", () => {
     renderSettings("plano");
     expect(screen.queryByRole("link", { name: /Plano/ })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Perfil/ })).toHaveAttribute("aria-current", "page");
+  });
+
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("congelado, o gratuito não vê a aba Plano, que só teria a oferta", () => {
+    vi.stubEnv("PROD", true);
+    useAuthStore.getState().updateUser({
+      plan: { ai_allowed: false, wallet_cap_applies: true, subscription_status: null },
+    });
+    renderSettings("plano");
+    expect(screen.queryByRole("link", { name: /Plano/ })).not.toBeInTheDocument();
+  });
+
+  it("congelado, quem assina ainda chega à aba Plano para cancelar", () => {
+    vi.stubEnv("PROD", true);
+    useAuthStore.getState().updateUser({
+      plan: { ai_allowed: true, wallet_cap_applies: false, subscription_status: "active" },
+    });
+    renderSettings("plano");
+    expect(screen.getByRole("link", { name: /Plano/ })).toHaveAttribute("aria-current", "page");
   });
 });
 
