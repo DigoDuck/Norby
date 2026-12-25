@@ -57,7 +57,7 @@ export default function Termos() {
             Termos de Uso
           </h1>
           <p className="mt-2 text-sm text-content-3">
-            Última atualização: 25/12/2026
+            Última atualização: 05/01/2027
           </p>
 
           <section>
@@ -277,13 +277,14 @@ export default function Termos() {
               13. Encerramento do Norby
             </h2>
             <p className="leading-relaxed text-content-2">
-              O Norby vai ser encerrado, nestas datas:
+              O Norby será encerrado nestas datas:
             </p>
             <ul className="mt-3 list-disc space-y-1 pl-5 leading-relaxed text-content-2">
               <li>
                 <strong>{FIM_DO_CADASTRO}:</strong> paramos de aceitar novas contas e
-                de vender o Premium. Quem já tem conta continua usando o Norby sem
-                pagar nada.
+                de vender o Premium. Quem já tem conta passa a usar o Norby inteiro
+                sem pagar nada, e os limites e o preço das seções 6, 7 e 10 deixam de
+                valer.
               </li>
               <li>
                 <strong>{FIM_DO_APP}:</strong> o aplicativo sai do ar. Exporte seus
@@ -292,7 +293,11 @@ export default function Termos() {
               </li>
               <li>
                 <strong>{FIM_DOS_PEDIDOS}:</strong> último dia para pedir uma cópia
-                dos seus dados pelo e-mail da seção 2, se você não exportou a tempo.
+                dos seus dados pelo e-mail{" "}
+                <a className="text-accent hover:underline" href="mailto:privacidade@norby.com.br">
+                  privacidade@norby.com.br
+                </a>
+                , se você não exportou a tempo.
               </li>
               <li>
                 <strong>{FIM_DOS_DADOS}:</strong> todas as contas e todos os

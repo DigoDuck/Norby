@@ -42,7 +42,7 @@ const ABAS = [
     id: "privacidade",
     label: "Privacidade e dados",
     icon: ShieldCheck,
-    descricao: "Seus dados são seus: baixe uma cópia quando quiser.",
+    descricao: "Seus dados são seus: baixe uma cópia.",
   },
   {
     id: "conta",
@@ -450,8 +450,8 @@ export default function Settings() {
                 <div className="flex-1">
                   <p className="text-sm font-medium text-content">Exportar meus dados</p>
                   <p className="text-xs text-content-2 mt-1 max-w-prose leading-relaxed">
-                    Baixe uma cópia de tudo a qualquer momento. Veja como tratamos
-                    suas informações na{" "}
+                    Baixe uma cópia dos seus dados. Veja como tratamos suas
+                    informações na{" "}
                     <Link to="/privacidade" className="text-accent hover:underline">
                       Política de Privacidade
                     </Link>{" "}

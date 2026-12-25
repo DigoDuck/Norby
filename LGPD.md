@@ -16,6 +16,7 @@ Controlador: **Norby** · Contato do titular: `privacidade@norby.com.br`
 | Refresh tokens (hash) | PostgreSQL `refresh_tokens` | Manter sessão / segurança | Execução de contrato (V) + legítimo interesse na segurança (IX) |
 | Carteiras, transações, recorrentes, metas, transferências entre carteiras | PostgreSQL | Funcionalidade do organizador | Execução de contrato (V) |
 | Mensagens do chat e insights de IA | MongoDB `chat_history`, `ai_insights` | Gerar análises e responder no assistente | **Consentimento** (I) |
+| Ações da administração (e-mail da conta, ação, data) | PostgreSQL `admin_actions` | Prova do que foi feito em uma conta | Exercício regular de direitos (VI) |
 
 Nenhum dado sensível (art. 5º, II) é tratado intencionalmente. O usuário não deve
 inserir dados de saúde, biometria etc. nos campos livres.
@@ -37,7 +38,7 @@ significa "aceite não registrado", nunca "aceitou"**.
 - **Brevo (e-mail transacional):** recebe o endereço do destinatário e o texto da
   recuperação de senha, do aviso de troca de e-mail e do aviso de encerramento.
 - **Stripe (pagamento):** recebe os dados de quem assina, digitados no ambiente
-  dela. O Norby guarda só identificadores e datas.
+  dela. O Norby guarda só identificadores, datas e a situação da assinatura.
 - **Infraestrutura de hospedagem** (banco e backend): processamento necessário à
   prestação do serviço.
 
@@ -47,7 +48,7 @@ Não há venda de dados nem uso para publicidade.
 
 | Direito (art. 18) | Como o usuário exerce | Implementação |
 |-------------------|------------------------|---------------|
-| Acesso / portabilidade | Configurações → "Exportar meus dados" | `GET /auth/me/export` → JSON com todos os dados (PG + Mongo) |
+| Acesso / portabilidade | Configurações → "Exportar meus dados" | `GET /auth/me/export` → JSON com tudo o que a pessoa registrou (PG + Mongo) |
 | Eliminação | Configurações → "Excluir minha conta" (digitar EXCLUIR) | `DELETE /auth/me` → remove Mongo (`delete_many`) + `User` no PG (cascade) |
 | Correção | Configurações → Perfil | `PUT /auth/me` |
 | Revogação de consentimento | Deixar de usar os recursos de IA | Dados de IA podem ser apagados via exclusão da conta |
@@ -63,9 +64,10 @@ Dados retidos enquanto a conta existir e, no máximo, até 22/03/2027, quando o
 encerramento apaga todas as contas. Após a exclusão, não há backup de
 recuperação no escopo atual do projeto.
 
-Depois do encerramento ficam só comprovantes, cifrados e fora do ar: relatórios
-da Stripe, log de envio do aviso e a tabela `admin_actions`. As datas do
-encerramento vivem em `frontend/src/lib/encerramento.js`.
+Depois do encerramento ficam só comprovantes, cifrados e fora do ar, até o fim de
+2032: relatórios da Stripe, log de envio do aviso e a tabela `admin_actions`, que
+sobrevive à exclusão da conta. As datas do encerramento vivem em
+`frontend/src/lib/encerramento.js`.
 
 ## 5. Pendências conhecidas (futuro)
 

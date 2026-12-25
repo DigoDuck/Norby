@@ -19,7 +19,7 @@ export default function Privacidade() {
             Política de Privacidade
           </h1>
           <p className="mt-2 text-sm text-content-3">
-            Última atualização: 25/12/2026
+            Última atualização: 05/01/2027
           </p>
 
           <section>
@@ -56,6 +56,7 @@ export default function Privacidade() {
               <li><strong>Execução de contrato (art. 7º, V):</strong> cadastro, autenticação e funcionamento do organizador financeiro — sem esses dados o serviço não existe. Também é a base do plano pago: sem os identificadores da seção 5 não há como saber que a assinatura está válida.</li>
               <li><strong>Consentimento (art. 7º, I):</strong> envio dos seus dados financeiros ao provedor de IA (Google Gemini) para gerar insights e responder no chat. Você pode deixar de usar os recursos de IA a qualquer momento. Nas condições atuais do serviço do Google, o conteúdo enviado à IA pode ser usado por ele para aprimorar seus produtos.</li>
               <li><strong>Cumprimento de obrigação legal/regulatória (art. 7º, II):</strong> quando aplicável, para atender determinações legais.</li>
+              <li><strong>Exercício regular de direitos (art. 7º, VI):</strong> guardar os comprovantes descritos na seção 7.</li>
             </ul>
           </section>
 
@@ -67,8 +68,8 @@ export default function Privacidade() {
               Não vendemos seus dados. Eles são compartilhados apenas com
               provedores necessários ao funcionamento do serviço, na condição de
               operadores e estritamente para as finalidades acima: a infraestrutura
-              de hospedagem, a <strong>Brevo</strong>, que envia os e-mails do Norby
-              e recebe o seu endereço, o provedor de IA (Google Gemini) e, se você
+              de hospedagem, a <strong>Brevo</strong>, que envia as mensagens do Norby
+              e recebe o seu e-mail, o provedor de IA (Google Gemini) e, se você
               assinar, a <strong>Stripe</strong> para processar o pagamento. Esses provedores
               ficam fora do Brasil, então há transferência internacional de dados,
               feita nos termos do art. 33 da LGPD e limitada ao necessário para
@@ -108,7 +109,7 @@ export default function Privacidade() {
             </h2>
             <p className="leading-relaxed text-content-2">A LGPD garante a você, entre outros direitos:</p>
             <ul className="mt-3 list-disc space-y-1 pl-5 leading-relaxed text-content-2">
-              <li><strong>Acesso e portabilidade:</strong> exporte uma cópia completa dos seus dados em <em>Configurações → Privacidade e dados → Exportar meus dados</em> antes de {FIM_DO_APP}, quando o Norby sai do ar. Depois disso, peça pelo e-mail da seção 8 até {FIM_DOS_PEDIDOS}.</li>
+              <li><strong>Acesso e portabilidade:</strong> exporte uma cópia dos seus dados em <em>Configurações → Privacidade e dados → Exportar meus dados</em> antes de {FIM_DO_APP}, quando o Norby sai do ar. Depois disso, peça pelo e-mail da seção 8 até {FIM_DOS_PEDIDOS}.</li>
               <li><strong>Exclusão:</strong> apague definitivamente sua conta e todos os dados em <em>Configurações → Excluir minha conta</em>. A remoção é real, nos bancos PostgreSQL e MongoDB.</li>
               <li><strong>Correção:</strong> atualize seu nome e e-mail em <em>Configurações → Perfil</em>.</li>
             </ul>
@@ -122,16 +123,18 @@ export default function Privacidade() {
               Seus dados são mantidos enquanto sua conta existir e, no máximo, até{" "}
               <strong>{FIM_DOS_DADOS}</strong>, quando o Norby apaga todas as contas.
               Ao excluir a conta, eles são apagados de forma definitiva e não podem ser
-              recuperados. Excluir a conta apaga o que está do nosso lado, incluindo
-              os identificadores da seção 5; o registro dos pagamentos já feitos
-              permanece com a Stripe pelo prazo que a legislação fiscal e financeira
-              exige dela, o que está fora do nosso controle.
+              recuperados, salvo os comprovantes descritos abaixo. Excluir a conta
+              apaga o que está do nosso lado, incluindo os identificadores da seção 5;
+              o registro dos pagamentos já feitos permanece com a Stripe pelo prazo
+              que a legislação fiscal e financeira exige dela, o que está fora do nosso
+              controle.
             </p>
             <p className="mt-3 leading-relaxed text-content-2">
-              Depois do encerramento guardamos só comprovantes, para cumprir a lei ou
-              nos defender em um processo: os pagamentos recebidos, o envio do aviso
-              de encerramento e as ações feitas pela administração sobre uma conta.
-              Eles podem trazer o seu e-mail, mas nunca lançamentos, saldos ou
+              Os comprovantes ficam guardados até o fim de 2032, mesmo que você tenha
+              excluído a conta, para cumprir a lei ou nos defender em um processo. São
+              os pagamentos recebidos, o envio do aviso de encerramento e as ações
+              feitas pela administração sobre uma conta. Eles podem trazer o seu nome,
+              o seu e-mail e dados do pagamento, mas nunca lançamentos, saldos ou
               conversas.
             </p>
           </section>
