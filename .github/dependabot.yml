@@ -1,4 +1,7 @@
 version: 2
+# App congelado (AGENTS.md, "Congelamento"): limite 0 desliga os PRs de versão. Os
+# de segurança têm limite próprio e dependem da opção "Dependabot security updates"
+# nas configurações do repositório.
 updates:
   # Atenção ao mergear estes: o Dependabot toca SÓ o requirements.txt, e quem
   # é instalado de verdade é o requirements.lock (Dockerfile) — ele não conhece
@@ -10,13 +13,13 @@ updates:
     directory: /backend
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
 
   - package-ecosystem: npm
     directory: /frontend
     schedule:
       interval: weekly
-    open-pull-requests-limit: 5
+    open-pull-requests-limit: 0
     ignore:
       # Tailwind 4 troca o formato de configuração inteiro e este repo tem
       # tokens fechados no DESIGN.md — é migração com sessão de design, não
@@ -29,3 +32,4 @@ updates:
     directory: /
     schedule:
       interval: weekly
+    open-pull-requests-limit: 0

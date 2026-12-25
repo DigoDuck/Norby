@@ -9,14 +9,15 @@ O dado do usuário vive em dois lugares:
 import base64
 from datetime import datetime, timezone
 
-from sqlalchemy import select
+from sqlalchemy import delete, select
 from sqlalchemy.ext.asyncio import AsyncSession
 
 from app.database import ai_insights_collection, chat_history_collection
 from app.models.sql_models import (
-    User, Wallet, Transaction, RecurringTransaction, Goal, Transfer,
+    User, Wallet, Transaction, RecurringTransaction, Goal, Transfer, LoginThrottle,
 )
 from app.services.billing_service import cancel_subscription
+from app.services.throttle_service import email_key_hash
 
 
 def _row_to_dict(obj) -> dict:
@@ -62,6 +63,8 @@ async def delete_account(user: User, db: AsyncSession) -> None:
             select(modelo.id).where(modelo.user_id == user.id).order_by(modelo.id).with_for_update()
         )
 
+    # O contador de senha errada não tem FK para o usuário: a cascata não chega nele.
+    await db.execute(delete(LoginThrottle).where(LoginThrottle.key_hash == email_key_hash(user.email)))
     await db.delete(user)
     await db.commit()
 
@@ -90,6 +93,13 @@ async def export_data(user: User, db: AsyncSession) -> dict:
             "name": user.name,
             "email": user.email,
             "created_at": user.created_at,
+            "privacy_accepted_at": user.privacy_accepted_at,
+            "ai_trial_ends_at": user.ai_trial_ends_at,
+            "premium_until": user.premium_until,
+            "subscription_status": user.subscription_status,
+            "stripe_customer_id": user.stripe_customer_id,
+            "stripe_subscription_id": user.stripe_subscription_id,
+            "stripe_event_at": user.stripe_event_at,
             # A foto é dado pessoal, e portabilidade que deixa dado de fora não
             # é portabilidade. Base64 porque o dump é JSON; são ~8 KB, o que
             # não muda o tamanho de um export de verdade.

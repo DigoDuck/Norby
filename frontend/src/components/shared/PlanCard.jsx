@@ -7,6 +7,7 @@ import { authApi } from "@/api/auth";
 import { aiApi } from "@/api/ai";
 import { useAuthStore } from "@/store/authStore";
 import { apiErrorMessage, formatDateBR } from "@/lib/utils";
+import { congelado } from "@/lib/congelado";
 import { PRECO_MENSAL } from "@/lib/plano";
 import { urlDoStripe } from "@/lib/stripe";
 import { Button } from "@/components/ui/button";
@@ -33,6 +34,9 @@ function formatResetsAt(resetsAt) {
  * comportamento certo — enquanto o paywall está apagado o premium não entrega
  * nada a mais, e vender isso seria cobrar por ar. Quando o flag acender, a CTA
  * aparece sozinha, exatamente para quem está sendo limitado.
+ *
+ * Com o app congelado a venda acabou (lib/congelado.js): só quem já assina vê o
+ * cartão, para gerenciar ou cancelar.
  *
  * Repare que isto NÃO lê o flag: os booleanos já dizem "o paywall está fazendo
  * algo com você", que é a pergunta real. Expor `paywall_enabled` ao frontend
@@ -80,8 +84,8 @@ export default function PlanCard() {
   }, [searchParams, setSearchParams, updateUser]);
 
   const plan = user?.plan;
-  const restringido =
-    plan?.ai_allowed === false || plan?.wallet_cap_applies === true;
+  const oferece =
+    !congelado() && (plan?.ai_allowed === false || plan?.wallet_cap_applies === true);
   const temAssinatura = Boolean(plan?.subscription_status);
   const premiumAtivo = Boolean(
     plan?.premium_until && new Date(plan.premium_until) > new Date(),
@@ -149,7 +153,7 @@ export default function PlanCard() {
 
   // Sem nada a dizer nem a oferecer, o cartão não aparece: um bloco "plano
   // gratuito" sem ação vira ruído na tela de quem não pode fazer nada com ele.
-  if (!plan || (!restringido && !temAssinatura)) return null;
+  if (!plan || (!oferece && !temAssinatura)) return null;
 
   // A barra é movida pelo teto mais próximo de estourar (tokens ou chamadas),
   // não pela média dos dois: são limites independentes, e o primeiro a bater
@@ -181,7 +185,7 @@ export default function PlanCard() {
       <p className="text-sm text-content-2 leading-relaxed">{descricao()}</p>
 
       {/* Quem chega por um "Conhecer o plano Premium" precisa ver o que conhece. */}
-      {restringido && (
+      {oferece && (
         <div className="mt-4">
           <p className="text-sm font-medium text-content">O plano Premium libera:</p>
           <ul className="mt-2 space-y-2 text-sm text-content">
@@ -234,8 +238,8 @@ export default function PlanCard() {
       <div className="flex flex-wrap gap-3 mt-5">
         {/* Sem `&& !premiumAtivo`: seria redundante, e a mutação provou. Quem
             tem premium ativo já tem `wallet_cap_applies` falso e `ai_allowed`
-            verdadeiro, ou seja, `restringido` já é falso. */}
-        {restringido && (
+            verdadeiro, ou seja, `oferece` já é falso. */}
+        {oferece && (
           <Button
             onClick={() => abrir("checkout")}
             disabled={carregando !== ""}
@@ -261,7 +265,7 @@ export default function PlanCard() {
           adequada e clara ANTES de contratar, e "antes" é aqui: é neste botão
           que a decisão é tomada. O Checkout do Stripe repete o valor depois,
           mas quem clica já precisa saber o que está clicando. */}
-      {restringido && (
+      {oferece && (
         <p className="text-xs text-content-3 leading-relaxed mt-4">
           {PRECO_MENSAL} por mês, com renovação automática. Cancele quando
           quiser, sem multa. Veja os{" "}

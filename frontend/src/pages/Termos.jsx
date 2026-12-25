@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowLeft } from "lucide-react";
 
+import { congelado } from "@/lib/congelado";
 import { PRECO_MENSAL } from "@/lib/plano";
 
 /**
@@ -51,7 +52,7 @@ export default function Termos() {
             Termos de Uso
           </h1>
           <p className="mt-2 text-sm text-content-3">
-            Última atualização: 05/09/2026
+            Última atualização: 25/12/2026
           </p>
 
           <section>
@@ -133,6 +134,12 @@ export default function Termos() {
             <h2 className="mb-3 mt-8 text-lg font-semibold text-content">
               6. Planos e o que cada um inclui
             </h2>
+            {congelado() && (
+              <p className="mb-3 leading-relaxed text-content-2">
+                <strong>O Norby não aceita novas contas nem novas assinaturas.</strong>{" "}
+                Quem já tem conta continua usando o plano em que está.
+              </p>
+            )}
             <ul className="list-disc space-y-1 pl-5 leading-relaxed text-content-2">
               <li>
                 <strong>Gratuito:</strong> até 2 carteiras e sem acesso à
@@ -230,8 +237,9 @@ export default function Termos() {
               deixa de responder no vencimento; as carteiras que excedem o limite do
               plano gratuito seguem abertas por mais{" "}
               <strong>72 horas</strong> e, depois disso, ficam somente leitura, sem
-              perder um lançamento sequer e continuando a contar nos seus totais.
-              Voltando a assinar, tudo se reabre. Para apagar de verdade, use{" "}
+              perder um lançamento sequer e continuando a contar nos seus totais.{" "}
+              {!congelado() && "Voltando a assinar, tudo se reabre. "}
+              Para apagar de verdade, use{" "}
               <em>Configurações → Excluir minha conta</em>, o que é irreversível.
             </p>
           </section>

@@ -2,7 +2,7 @@
 
 Um organizador financeiro pessoal com um analista de IA junto. Você registra carteiras, transações, recorrências e metas; o Google Gemini lê esses números e devolve um score, uma leitura curta do mês e um chat que responde sobre o seu próprio dinheiro.
 
-**Demo:** [norby.com.br](https://norby.com.br) · **API (Swagger):** [api.norby.com.br/docs](https://api.norby.com.br/docs)
+**Situação:** congelado desde dezembro de 2026. O app segue no ar em [norby.com.br](https://norby.com.br) para quem já tem conta, sem cadastro novo nem venda do Premium, e só recebe correções. As telas abaixo mostram como ele funciona; para testar, [rode localmente](#rodar-localmente).
 
 ![Dashboard do Norby no tema escuro: saldo com os logos dos bancos e o score financeiro, os KPIs do mês com a Sobra em destaque, o Ritmo financeiro em heatmap e as despesas por categoria](assets/dashboard.webp)
 
@@ -82,7 +82,7 @@ flowchart LR
 
   Mas ele se sustenta no problema. A carga aqui é I/O-bound no sentido mais literal: cada request de IA fica segundos parado esperando o Gemini responder, e o app ainda conversa com dois bancos. Como roda **uma** instância (ver o rate limit em memória, nas limitações), um worker síncrono preso esperando o LLM é exatamente o gargalo. Async é o que mantém a API atendendo enquanto o modelo pensa.
 
-  O preço foi real e está no código. Sem `django.contrib.auth`, o JWT com rotação de refresh, o hash de senha e o escopo por usuário são código meu. É parte de por que os 425 testes do backend existem.
+  O preço foi real e está no código. Sem `django.contrib.auth`, o JWT com rotação de refresh, o hash de senha e o escopo por usuário são código meu. É parte de por que os 524 testes do backend existem.
 
 - **Saldo persistido, com lock de linha.** O `Wallet.balance` é atualizado por deltas centralizados ([transaction_service.py](backend/app/services/transaction_service.py)) sob `SELECT ... FOR UPDATE`, cobrindo criar, editar, excluir e recorrência sem corrida.
 
@@ -110,7 +110,7 @@ flowchart LR
 
   O refresh token, que ficava no `localStorage` por depender de domínio próprio, migrou para um cookie `HttpOnly; SameSite=Lax; Path=/auth` assim que esse pré-requisito foi **cumprido em setembro de 2026** com o `norby.com.br`: o front no apex e a API em `api.norby.com.br` viraram o mesmo site registrável, o que tirou a necessidade de `SameSite=None` (bloqueado pelo Safari e pelo Chrome) e destravou a correção canônica. O access token passou a viver só em memória, nunca em disco. O porquê da espera e o desenho final estão no [AGENTS.md](AGENTS.md) ([#110](https://github.com/DigoDuck/Norby/issues/110)).
 
-  Uma decisão segue sendo de **não** corrigir, com o motivo registrado no [AGENTS.md](AGENTS.md): o rate limit de login continua por IP. Ligar `--forwarded-allow-ips="*"` faria o uvicorn confiar no *primeiro* item do `X-Forwarded-For`, que é justamente o que o cliente controla, tornando o limite spoofável — a correção óbvia seria pior que o problema. As rotas autenticadas passaram a ser chaveadas pelo id do usuário ([`1e8b8bd`](https://github.com/DigoDuck/Norby/commit/1e8b8bd)), o que resolve o caso real sem abrir esse buraco.
+  Uma decisão segue sendo de **não** corrigir, com o motivo registrado no [AGENTS.md](AGENTS.md): o IP que o app enxerga é o do proxy, igual para todo mundo. Ligar `--forwarded-allow-ips="*"` faria o uvicorn confiar no *primeiro* item do `X-Forwarded-For`, que é justamente o que o cliente controla, tornando o limite spoofável — a correção óbvia seria pior que o problema. Por isso o limite que importa não usa IP: login e cadastro têm espera progressiva por conta, gravada no Postgres, e as rotas autenticadas são chaveadas pelo id do usuário ([`1e8b8bd`](https://github.com/DigoDuck/Norby/commit/1e8b8bd)).
 
 ## Como usei IA no desenvolvimento
 
@@ -134,13 +134,13 @@ Só que não era um bug, era uma classe de bug: o mesmo erro tinha vazado para q
 
 ## Validação
 
-- **Backend: 425 testes** (pytest + pytest-asyncio). Cobrem auth (registro com consentimento, login com tempo constante, refresh com rotação e detecção de reuso), CRUD de todos os recursos com checagem de posse entre dois usuários, materialização de recorrências, metas, score determinístico, contrato do insight da IA, limites de validação, constraints do banco, rate limit por usuário e observabilidade (request-id). Vários deles são testes de concorrência que abrem transações simultâneas de verdade no Postgres e falham sem os locks. Rodam contra um Postgres real de teste (`norby_test`), com o schema criado e destruído a cada teste. Comando: `pytest` em `backend/`.
-- **Frontend: 289 testes** (Vitest + Testing Library). Além do store de auth, dos schemas Zod e dos utilitários, cobrem as páginas contra a API mockada: o Dashboard por plano (free e premium), o filtro por mês e os totais do Extrato, a exclusão de carteira, a busca do topo e as regras do plano Premium. Comando: `npm run test` em `frontend/`.
+- **Backend: 524 testes** (pytest + pytest-asyncio). Cobrem auth (registro com consentimento, login com tempo constante, refresh com rotação e detecção de reuso), CRUD de todos os recursos com checagem de posse entre dois usuários, materialização de recorrências, metas, score determinístico, contrato do insight da IA, limites de validação, constraints do banco, rate limit por usuário e observabilidade (request-id). Vários deles são testes de concorrência que abrem transações simultâneas de verdade no Postgres e falham sem os locks. Rodam contra um Postgres real de teste (`norby_test`), com o schema criado e destruído a cada teste. Comando: `pytest` em `backend/`.
+- **Frontend: 363 testes** (Vitest + Testing Library). Além do store de auth, dos schemas Zod e dos utilitários, cobrem as páginas contra a API mockada: o Dashboard por plano (free e premium), o filtro por mês e os totais do Extrato, a exclusão de carteira, a busca do topo e as regras do plano Premium. Comando: `npm run test` em `frontend/`.
 - **CI no GitHub Actions** em todo PR para a `main`: no backend, confere os locks de dependência, se as migrations batem com os models, roda o pytest e o pip-audit; no frontend, roda ESLint, Vitest e build, com `npm audit`. A `main` faz deploy automático (Vercel e Railway), então o CI é a última parada antes da produção.
 
 ## Conformidade (LGPD)
 
-O projeto trata dados financeiros pessoais, e isso está documentado em [LGPD.md](LGPD.md): inventário de dados com base legal, compartilhamento com operadores (Gemini, hospedagem) e os direitos do titular que estão de fato implementados no produto.
+O projeto trata dados financeiros pessoais, e isso está documentado em [LGPD.md](LGPD.md): inventário de dados com base legal, compartilhamento com operadores (Gemini, Brevo, Stripe, hospedagem) e os direitos do titular que estão de fato implementados no produto.
 
 São dois, e ambos funcionam de verdade. Exportação de todos os dados em JSON (`GET /auth/me/export`) e exclusão definitiva da conta (`DELETE /auth/me`), que exige a senha atual — só o access token não basta para uma ação irreversível — e apaga o Mongo explicitamente e o Postgres por cascade. O aceite da política fica registrado com timestamp no cadastro. É documentação técnica de portfólio, e não substitui revisão jurídica.
 
@@ -172,8 +172,8 @@ Os recursos de IA exigem uma chave do [Google AI Studio](https://aistudio.google
 Limitações conhecidas, aceitas conscientemente na v1:
 
 - Recorrências só materializam quando o usuário abre o app (sem scheduler server-side).
-- Rate limiting em memória. As rotas autenticadas são limitadas por usuário; login e cadastro, por IP — e atrás do proxy do Railway esse IP é o mesmo para todo mundo, então o balde é compartilhado. Não sobrevive a múltiplas instâncias nem a restart.
+- Rate limiting em memória, por usuário nas rotas autenticadas: não sobrevive a múltiplas instâncias nem a restart. Login e cadastro têm espera por conta no Postgres; o teto por IP deles é só proteção contra enxurrada, porque atrás do proxy do Railway o IP é o mesmo para todo mundo.
 - Sem linter no backend (o frontend tem ESLint).
 - Fora do escopo da v1: multi-moeda, Open Finance, export CSV/PDF, CRUD de categorias, notificações e metas compartilhadas.
 
-Próximos passos: i18n.
+Não há próximos passos planejados: o projeto está congelado.

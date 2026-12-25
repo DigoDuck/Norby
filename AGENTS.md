@@ -41,7 +41,7 @@ alembic revision -m "descricao"                             # nova migration (pr
 uv pip compile --universal --python-version 3.12 requirements.txt -o requirements.lock
 uv pip compile --universal --python-version 3.12 requirements-dev.txt -o requirements-dev.lock
 uv pip install -r requirements-dev.lock                     # deps + ferramentas de dev/CI
-pip-audit -r requirements.lock                               # audit de vulnerabilidades
+pip-audit -r requirements.lock --ignore-vuln CVE-2026-137940   # audit; o porquê da exceção está no ci.yml
 ```
 Banco de teste (uma vez, apenas em dev): criar um banco `norby_test` no Postgres local usando um usuário com permissão de criar bancos. Essa permissão é específica do ambiente de desenvolvimento — não replicar em produção.
 
@@ -161,6 +161,26 @@ Ver `docs/agents/domain.md`.
 - **NUNCA** adicione assinatura, atribuição ou selo de IA em corpo de PR,
   descrição de issue ou qualquer texto gerado — nada de "Generated with", link
   para claude.com ou similar.
+
+## Congelamento (25/12/2026)
+
+O Norby continua no ar para quem já tem conta, sem recurso novo. Só entra correção
+de segurança, de perda de dado ou do que parar de funcionar.
+
+- **Cadastro e venda do Premium estão fechados em dois lugares.** No build de
+  produção, `frontend/src/lib/congelado.js` deixa de oferecer; quem recusa é a API,
+  por duas variáveis do Railway: `SIGNUP_ENABLED=false` e `STRIPE_PRICE_ID` vazio.
+  Reabrir é mudar os dois lados. Em desenvolvimento fica tudo aberto.
+- `SIGNUP_ENABLED` quer `false` puro. Vazio, com aspas ou `não` derrubam o boot.
+- **Não desligar `PAYWALL_ENABLED` "para liberar tudo".** Isso abre a IA a todas as
+  contas, e o Dashboard manda os totais ao Gemini sempre que os números do mês mudam.
+- O Dependabot não abre mais PR de versão. Alerta de segurança continua chegando.
+- **Desfazer um PR com migration não é só reverter.** O backend antigo não sobe se o
+  banco estiver numa revisão que ele não conhece. No `git revert`, manter o arquivo da
+  migration e o trecho do model (no #262: `b9c3e5d7f1a2` e a linha `Index(...)`). No
+  Rollback do Railway, antes rodar no Neon
+  `UPDATE alembic_version SET version_num='<revisão anterior>'` (no #262,
+  `a7fd7b3a528d`).
 
 ## Deploy (produção)
 

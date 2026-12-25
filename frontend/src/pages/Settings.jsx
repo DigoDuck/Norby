@@ -18,6 +18,7 @@ import { apiErrorMessage, shadcnInputCls } from "@/lib/utils";
 import ThemeToggle from "@/components/shared/ThemeToggle";
 import Avatar from "@/components/shared/Avatar";
 import PlanCard from "@/components/shared/PlanCard";
+import { congelado } from "@/lib/congelado";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 
@@ -235,9 +236,11 @@ export default function Settings() {
 
   const plan = user?.plan;
   // Mesma regra do PlanCard: sem nada a dizer nem a oferecer (paywall
-  // desligado), a aba Plano nem aparece.
+  // desligado ou venda encerrada), a aba Plano nem aparece.
   const temPlano = Boolean(
-    plan && (plan.ai_allowed === false || plan.wallet_cap_applies === true || plan.subscription_status),
+    plan &&
+      ((!congelado() && (plan.ai_allowed === false || plan.wallet_cap_applies === true)) ||
+        plan.subscription_status),
   );
   const abas = ABAS.filter((a) => a.id !== "plano" || temPlano);
   const abaUrl = searchParams.get("aba");

@@ -146,8 +146,33 @@ describe("Dashboard, Score financeiro", () => {
     renderDashboard({ plan: PREMIUM });
 
     const saldo = await screen.findByRole("region", { name: "Saldo total" });
+    // A Leitura chega por fora do painel: o Score aparece quando ela resolve.
+    expect(await within(saldo).findByText("72")).toBeInTheDocument();
     expect(within(saldo).getByText("Score financeiro")).toBeInTheDocument();
-    expect(within(saldo).getByText("72")).toBeInTheDocument();
+  });
+
+  it("a Leitura lenta não segura o painel: saldo aparece e o card pulsa", async () => {
+    // O Gemini pode levar segundos; a promessa que nunca resolve simula isso.
+    aiApi.getInsight.mockReturnValue(new Promise(() => {}));
+
+    renderDashboard({ plan: PREMIUM });
+
+    await screen.findByRole("region", { name: "Saldo total" });
+    expect(screen.getByText("Carregando a leitura da Norby")).toBeInTheDocument();
+    expect(screen.queryByText(/Adicione transações/)).not.toBeInTheDocument();
+  });
+
+  it("'Tentar de novo' busca a Leitura outra vez, não só o painel", async () => {
+    walletsApi.list.mockRejectedValueOnce(new Error("rede"));
+    aiApi.getInsight.mockResolvedValue({
+      data: { score: 72, summary_text: "Você está no caminho certo", suggested_action: null, error: null },
+    });
+    aiApi.getInsight.mockRejectedValueOnce(new Error("rede"));
+
+    renderDashboard({ plan: PREMIUM });
+    fireEvent.click(await screen.findByRole("button", { name: /Tentar de novo/ }));
+
+    expect(await screen.findByText("Você está no caminho certo")).toBeInTheDocument();
   });
 
   it("free não vê Score em lugar nenhum da tela", async () => {
@@ -170,6 +195,8 @@ describe("Dashboard, Score financeiro", () => {
 
     await screen.findByRole("region", { name: "Saldo total" });
     expect(screen.queryByText(/score/i)).not.toBeInTheDocument();
+    // O motivo aparece no card, em vez de um quadro vazio.
+    expect(await screen.findByText("IA indisponível")).toBeInTheDocument();
   });
 });
 
