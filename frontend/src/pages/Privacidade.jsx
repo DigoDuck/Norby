@@ -37,9 +37,9 @@ export default function Privacidade() {
               2. Dados que coletamos
             </h2>
             <ul className="list-disc space-y-1 pl-5 leading-relaxed text-content-2">
-              <li><strong>Cadastro:</strong> nome, e-mail e senha (armazenada apenas como hash bcrypt — nunca em texto puro).</li>
+              <li><strong>Cadastro:</strong> nome, e-mail, foto de perfil, se você enviar, e senha (armazenada apenas como hash bcrypt — nunca em texto puro).</li>
               <li><strong>Financeiros:</strong> carteiras, transações, transações recorrentes e metas que você registra.</li>
-              <li><strong>Interações com a IA:</strong> mensagens enviadas ao assistente e os insights gerados a partir dos seus dados financeiros.</li>
+              <li><strong>Interações com a IA:</strong> mensagens enviadas ao assistente, os insights gerados a partir dos seus dados financeiros e a fatura ou o extrato que você anexar, que vai para o Google Gemini junto com o seu nome e não fica guardado no Norby.</li>
               <li><strong>Assinatura:</strong> apenas identificadores, datas e a situação da assinatura, detalhados na seção 5. <strong>Nenhum dado de cartão.</strong></li>
               <li><strong>Técnicos:</strong> dados mínimos de sessão (tokens de autenticação) necessários para manter você conectado.</li>
             </ul>
@@ -119,17 +119,19 @@ export default function Privacidade() {
             <p className="leading-relaxed text-content-2">
               Seus dados são mantidos enquanto sua conta existir. Ao excluir a
               conta, eles são apagados de forma definitiva e não podem ser
-              recuperados. Excluir a conta apaga o que está do nosso lado, incluindo
-              os identificadores da seção 5; o registro dos pagamentos já feitos
-              permanece com a Stripe pelo prazo que a legislação fiscal e financeira
-              exige dela, o que está fora do nosso controle.
+              recuperados. O registro dos pagamentos já feitos permanece com a
+              Stripe pelo prazo que a legislação fiscal e financeira exige dela, o que
+              está fora do nosso controle.
             </p>
             <p className="mt-3 leading-relaxed text-content-2">
-              Uma coisa fica: o registro das ações da administração sobre uma conta,
-              que a LGPD manda guardar (art. 37). Ele só existe se nós tivermos
-              cancelado a sua assinatura, enviado a recuperação de senha ou excluído a
-              conta, e guarda o seu e-mail, a ação e a data. Não vem na exportação;
-              peça uma cópia pelo e-mail da seção 8.
+              Duas coisas podem ficar no Norby depois da exclusão:
+            </p>
+            <ul className="mt-3 list-disc space-y-1 pl-5 leading-relaxed text-content-2">
+              <li>o registro das ações da administração sobre a sua conta, que a LGPD manda guardar (art. 37). Só existe se nós tivermos cancelado a sua assinatura, enviado a recuperação de senha ou excluído a conta. Guarda o seu e-mail, a ação, a data e, no cancelamento, o identificador da assinatura;</li>
+              <li>os avisos recebidos da Stripe, se você já assinou. Guardam os identificadores, a situação e as datas da assinatura, sem o seu nome nem o seu e-mail.</li>
+            </ul>
+            <p className="mt-3 leading-relaxed text-content-2">
+              Nenhum dos dois vem na exportação. Peça uma cópia pelo e-mail da seção 8.
             </p>
           </section>
 

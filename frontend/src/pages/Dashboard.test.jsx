@@ -162,6 +162,19 @@ describe("Dashboard, Score financeiro", () => {
     expect(screen.queryByText(/Adicione transações/)).not.toBeInTheDocument();
   });
 
+  it("'Tentar de novo' busca a Leitura outra vez, não só o painel", async () => {
+    walletsApi.list.mockRejectedValueOnce(new Error("rede"));
+    aiApi.getInsight.mockResolvedValue({
+      data: { score: 72, summary_text: "Você está no caminho certo", suggested_action: null, error: null },
+    });
+    aiApi.getInsight.mockRejectedValueOnce(new Error("rede"));
+
+    renderDashboard({ plan: PREMIUM });
+    fireEvent.click(await screen.findByRole("button", { name: /Tentar de novo/ }));
+
+    expect(await screen.findByText("Você está no caminho certo")).toBeInTheDocument();
+  });
+
   it("free não vê Score em lugar nenhum da tela", async () => {
     aiApi.getInsight.mockImplementation(recusaIa);
 
@@ -182,6 +195,8 @@ describe("Dashboard, Score financeiro", () => {
 
     await screen.findByRole("region", { name: "Saldo total" });
     expect(screen.queryByText(/score/i)).not.toBeInTheDocument();
+    // O motivo aparece no card, em vez de um quadro vazio.
+    expect(await screen.findByText("IA indisponível")).toBeInTheDocument();
   });
 });
 

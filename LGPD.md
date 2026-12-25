@@ -16,7 +16,9 @@ Controlador: **Norby** · Contato do titular: `privacidade@norby.com.br`
 | Refresh tokens (hash) | PostgreSQL `refresh_tokens` | Manter sessão / segurança | Execução de contrato (V) + legítimo interesse na segurança (IX) |
 | Carteiras, transações, recorrentes, metas, transferências entre carteiras | PostgreSQL | Funcionalidade do organizador | Execução de contrato (V) |
 | Mensagens do chat e insights de IA | MongoDB `chat_history`, `ai_insights` | Gerar análises e responder no assistente | **Consentimento** (I) |
-| Ações da administração (e-mail da conta, ação, data) | PostgreSQL `admin_actions` | Registro das operações do controlador (art. 37) | Obrigação legal (II) |
+| Foto de perfil | PostgreSQL `users.photo` | Identificação no app | Execução de contrato (V) |
+| Assinatura (ids do Stripe, situação, datas) | PostgreSQL `users`, `stripe_webhook_events` | Saber se o Premium vale e não aplicar o mesmo aviso duas vezes | Execução de contrato (V) |
+| Ações da administração (e-mail da conta, ação, data, id da assinatura cancelada) | PostgreSQL `admin_actions` | Registro das operações do controlador (art. 37) | Obrigação legal (II) |
 
 Nenhum dado sensível (art. 5º, II) é tratado intencionalmente. O usuário não deve
 inserir dados de saúde, biometria etc. nos campos livres.
@@ -61,8 +63,8 @@ goals/transferências/refresh_tokens garante que nada fica órfão). Ver
 ## 4. Retenção
 
 Dados retidos enquanto a conta existir. Após a exclusão, não há backup de
-recuperação no escopo atual do projeto. Sobra só a tabela `admin_actions`, que não
-tem purga e não entra na exportação.
+recuperação no escopo atual do projeto. Sobram duas tabelas, sem purga e fora da
+exportação: `admin_actions` e `stripe_webhook_events` (esta sem nome nem e-mail).
 
 ## 5. Pendências conhecidas (futuro)
 

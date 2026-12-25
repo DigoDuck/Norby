@@ -90,6 +90,13 @@ async def export_data(user: User, db: AsyncSession) -> dict:
             "name": user.name,
             "email": user.email,
             "created_at": user.created_at,
+            "privacy_accepted_at": user.privacy_accepted_at,
+            "ai_trial_ends_at": user.ai_trial_ends_at,
+            "premium_until": user.premium_until,
+            "subscription_status": user.subscription_status,
+            "stripe_customer_id": user.stripe_customer_id,
+            "stripe_subscription_id": user.stripe_subscription_id,
+            "stripe_event_at": user.stripe_event_at,
             # A foto é dado pessoal, e portabilidade que deixa dado de fora não
             # é portabilidade. Base64 porque o dump é JSON; são ~8 KB, o que
             # não muda o tamanho de um export de verdade.

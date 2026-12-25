@@ -237,8 +237,9 @@ export default function Termos() {
               deixa de responder no vencimento; as carteiras que excedem o limite do
               plano gratuito seguem abertas por mais{" "}
               <strong>72 horas</strong> e, depois disso, ficam somente leitura, sem
-              perder um lançamento sequer e continuando a contar nos seus totais.
-              Voltando a assinar, tudo se reabre. Para apagar de verdade, use{" "}
+              perder um lançamento sequer e continuando a contar nos seus totais.{" "}
+              {!congelado() && "Voltando a assinar, tudo se reabre. "}
+              Para apagar de verdade, use{" "}
               <em>Configurações → Excluir minha conta</em>, o que é irreversível.
             </p>
           </section>

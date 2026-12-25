@@ -120,6 +120,25 @@ async def _dar_assinatura(client, db_session, ac, subscription_id="sub_1"):
 
 
 @pytest.mark.asyncio
+async def test_export_includes_the_subscription_data(make_auth_client, db_session, mongo, monkeypatch):
+    # A política lista estes dados como coletados e promete cópia completa.
+    async def _sem_stripe(user, db):
+        return False
+
+    monkeypatch.setattr("app.dependencies.reconcile_subscription", _sem_stripe)
+    alice = await make_auth_client("Alice")
+    await _dar_assinatura(None, db_session, alice, "sub_da_alice")
+
+    perfil = (await alice.get("/auth/me/export")).json()["profile"]
+
+    assert perfil["stripe_subscription_id"] == "sub_da_alice"
+    assert perfil["stripe_customer_id"] == "cus_1"
+    assert perfil["privacy_accepted_at"]
+    for campo in ("subscription_status", "premium_until", "ai_trial_ends_at", "stripe_event_at"):
+        assert campo in perfil
+
+
+@pytest.mark.asyncio
 async def test_deleting_a_subscriber_cancels_at_stripe_first(make_auth_client, db_session, mongo, monkeypatch):
     import app.services.account_service as acc
 

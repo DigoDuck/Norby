@@ -173,8 +173,14 @@ de segurança, de perda de dado ou do que parar de funcionar.
   Reabrir é mudar os dois lados. Em desenvolvimento fica tudo aberto.
 - `SIGNUP_ENABLED` quer `false` puro. Vazio, com aspas ou `não` derrubam o boot.
 - **Não desligar `PAYWALL_ENABLED` "para liberar tudo".** Isso abre a IA a todas as
-  contas, e o Dashboard manda os totais do mês ao Gemini a cada visita.
+  contas, e o Dashboard manda os totais ao Gemini sempre que os números do mês mudam.
 - O Dependabot não abre mais PR de versão. Alerta de segurança continua chegando.
+- **Desfazer um PR com migration não é só reverter.** O backend antigo não sobe se o
+  banco estiver numa revisão que ele não conhece. No `git revert`, manter o arquivo da
+  migration e o trecho do model (no #262: `b9c3e5d7f1a2` e a linha `Index(...)`). No
+  Rollback do Railway, antes rodar no Neon
+  `UPDATE alembic_version SET version_num='<revisão anterior>'` (no #262,
+  `a7fd7b3a528d`).
 
 ## Deploy (produção)
 

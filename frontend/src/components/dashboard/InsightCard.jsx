@@ -17,13 +17,14 @@ function insightIcon(text) {
 /**
  * Painel "Leitura da Norby" do dashboard.
  *
- * @param {{ summary_text?: string, suggested_action?: string|null } | null} insight
+ * @param {{ summary_text?: string, suggested_action?: string|null, error?: string|null } | null} insight
  * @param {boolean} [bloqueada]  plano sem IA: mostra o convite, não um vazio falso
  * @param {boolean} [carregando]  leitura ainda a caminho: pulso, não "adicione transações"
  */
 export default function InsightCard({ insight, bloqueada = false, carregando = false }) {
   const navigate = useNavigate();
-  const insightItems = insight?.summary_text?.split("|") || [];
+  // IA fora do ar ou cota do dia esgotada: 200 com texto vazio e o motivo em `error`.
+  const insightItems = insight?.summary_text ? insight.summary_text.split("|") : [];
 
   return (
     <div className="xl:col-span-4 panel p-6 flex flex-col gap-3">
@@ -49,7 +50,7 @@ export default function InsightCard({ insight, bloqueada = false, carregando = f
         </div>
       ) : insightItems.length === 0 ? (
         <div className="flex-1 flex items-center justify-center text-content-3 text-xs text-center">
-          Adicione transações para gerar sua análise de IA
+          {insight?.error || "Adicione transações para gerar sua análise de IA"}
         </div>
       ) : (
         <div className="flex flex-col gap-2 flex-1">

@@ -190,6 +190,7 @@ export default function Dashboard() {
   // Sem IA no plano o backend recusa (AI_REQUIRES_PREMIUM): pedir só gerava um
   // 403 por visita. O card da Leitura mostra o cadeado.
   const [insightCarregando, setInsightCarregando] = useState(iaLiberada);
+  const [tentativa, setTentativa] = useState(0);
   useEffect(() => {
     if (!iaLiberada) return undefined;
     let vivo = true;
@@ -201,10 +202,12 @@ export default function Dashboard() {
     return () => {
       vivo = false;
     };
-  }, [iaLiberada]);
+  }, [iaLiberada, tentativa]);
 
   function tentarDeNovo() {
     setLoading(true);
+    setInsightCarregando(iaLiberada);
+    setTentativa((n) => n + 1);
     loadData();
   }
 
