@@ -90,8 +90,11 @@ jobs:
       - name: Run tests
         run: pytest
 
+      # CVE-2026-137940 (pillow 13.0.0) ainda não tem versão corrigida. Só derruba
+      # quem divide imagens com o ImageMath, que o app nunca chama. Tirar a
+      # exceção assim que sair a correção.
       - name: pip-audit
-        run: pip-audit -r requirements.lock
+        run: pip-audit -r requirements.lock --ignore-vuln CVE-2026-137940
 
   frontend:
     name: Frontend lint + test + build
