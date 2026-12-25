@@ -42,7 +42,7 @@ export default function Privacidade() {
               <li><strong>Cadastro:</strong> nome, e-mail e senha (armazenada apenas como hash bcrypt — nunca em texto puro).</li>
               <li><strong>Financeiros:</strong> carteiras, transações, transações recorrentes e metas que você registra.</li>
               <li><strong>Interações com a IA:</strong> mensagens enviadas ao assistente e os insights gerados a partir dos seus dados financeiros.</li>
-              <li><strong>Assinatura:</strong> apenas identificadores e datas, detalhados na seção 5. <strong>Nenhum dado de cartão.</strong></li>
+              <li><strong>Assinatura:</strong> apenas identificadores, datas e a situação da assinatura, detalhados na seção 5. <strong>Nenhum dado de cartão.</strong></li>
               <li><strong>Técnicos:</strong> dados mínimos de sessão (tokens de autenticação) necessários para manter você conectado.</li>
             </ul>
           </section>
@@ -90,7 +90,7 @@ export default function Privacidade() {
             </p>
             <ul className="mt-3 list-disc space-y-1 pl-5 leading-relaxed text-content-2">
               <li>o identificador do seu cadastro na Stripe e o da assinatura;</li>
-              <li>a data até quando o acesso Premium vale;</li>
+              <li>a situação da assinatura (ativa, em atraso ou cancelada, por exemplo) e a data até quando o acesso Premium vale;</li>
               <li>a data do último aviso recebido da Stripe, usada para não aplicar avisos fora de ordem.</li>
             </ul>
             <p className="mt-3 leading-relaxed text-content-2">
