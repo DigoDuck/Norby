@@ -17,7 +17,7 @@ export default function Privacidade() {
             Política de Privacidade
           </h1>
           <p className="mt-2 text-sm text-content-3">
-            Última atualização: 05/09/2026
+            Última atualização: 25/12/2026
           </p>
 
           <section>
@@ -40,7 +40,7 @@ export default function Privacidade() {
               <li><strong>Cadastro:</strong> nome, e-mail e senha (armazenada apenas como hash bcrypt — nunca em texto puro).</li>
               <li><strong>Financeiros:</strong> carteiras, transações, transações recorrentes e metas que você registra.</li>
               <li><strong>Interações com a IA:</strong> mensagens enviadas ao assistente e os insights gerados a partir dos seus dados financeiros.</li>
-              <li><strong>Assinatura:</strong> apenas identificadores e datas, detalhados na seção 5. <strong>Nenhum dado de cartão.</strong></li>
+              <li><strong>Assinatura:</strong> apenas identificadores, datas e a situação da assinatura, detalhados na seção 5. <strong>Nenhum dado de cartão.</strong></li>
               <li><strong>Técnicos:</strong> dados mínimos de sessão (tokens de autenticação) necessários para manter você conectado.</li>
             </ul>
           </section>
@@ -65,8 +65,9 @@ export default function Privacidade() {
               Não vendemos seus dados. Eles são compartilhados apenas com
               provedores necessários ao funcionamento do serviço, na condição de
               operadores e estritamente para as finalidades acima: a infraestrutura
-              de hospedagem, o provedor de IA (Google Gemini) e, se você assinar, a{" "}
-              <strong>Stripe</strong> para processar o pagamento. Esses provedores
+              de hospedagem, a <strong>Brevo</strong>, que envia os e-mails do Norby e
+              recebe o seu endereço, o provedor de IA (Google Gemini) e, se você
+              assinar, a <strong>Stripe</strong> para processar o pagamento. Esses provedores
               ficam fora do Brasil, então há transferência internacional de dados,
               feita nos termos do art. 33 da LGPD e limitada ao necessário para
               prestar o serviço.
@@ -86,7 +87,7 @@ export default function Privacidade() {
             </p>
             <ul className="mt-3 list-disc space-y-1 pl-5 leading-relaxed text-content-2">
               <li>o identificador do seu cadastro na Stripe e o da assinatura;</li>
-              <li>a data até quando o acesso Premium vale;</li>
+              <li>a situação da assinatura (ativa, em atraso ou cancelada, por exemplo) e a data até quando o acesso Premium vale;</li>
               <li>a data do último aviso recebido da Stripe, usada para não aplicar avisos fora de ordem.</li>
             </ul>
             <p className="mt-3 leading-relaxed text-content-2">
@@ -122,6 +123,13 @@ export default function Privacidade() {
               os identificadores da seção 5; o registro dos pagamentos já feitos
               permanece com a Stripe pelo prazo que a legislação fiscal e financeira
               exige dela, o que está fora do nosso controle.
+            </p>
+            <p className="mt-3 leading-relaxed text-content-2">
+              Uma coisa fica: o registro das ações da administração sobre uma conta,
+              que a LGPD manda guardar (art. 37). Ele só existe se nós tivermos
+              cancelado a sua assinatura, enviado a recuperação de senha ou excluído a
+              conta, e guarda o seu e-mail, a ação e a data. Não vem na exportação;
+              peça uma cópia pelo e-mail da seção 8.
             </p>
           </section>
 

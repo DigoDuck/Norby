@@ -143,3 +143,23 @@ describe("Política de Privacidade: o que o pagamento acrescentou", () => {
     expect(container.textContent).toContain("art. 33");
   });
 });
+
+// O app está congelado (lib/congelado.js), e os dados de quem tem conta continuam
+// aqui: os dois documentos precisam descrever o que acontece de fato.
+describe("Norby congelado: o que os documentos legais dizem", () => {
+  afterEach(() => vi.unstubAllEnvs());
+
+  it("os Termos avisam que não entra conta nova nem assinatura nova", () => {
+    vi.stubEnv("PROD", true);
+    const texto = renderPage(Termos).container.textContent;
+
+    expect(texto).toContain("não aceita novas contas nem novas assinaturas");
+  });
+
+  it("a Privacidade nomeia quem envia os e-mails e o que sobra da conta excluída", () => {
+    const texto = renderPage(Privacidade).container.textContent;
+
+    expect(texto).toContain("Brevo");
+    expect(texto).toContain("registro das ações da administração");
+  });
+});

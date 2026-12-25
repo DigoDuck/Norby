@@ -16,6 +16,7 @@ Controlador: **Norby** · Contato do titular: `privacidade@norby.com.br`
 | Refresh tokens (hash) | PostgreSQL `refresh_tokens` | Manter sessão / segurança | Execução de contrato (V) + legítimo interesse na segurança (IX) |
 | Carteiras, transações, recorrentes, metas, transferências entre carteiras | PostgreSQL | Funcionalidade do organizador | Execução de contrato (V) |
 | Mensagens do chat e insights de IA | MongoDB `chat_history`, `ai_insights` | Gerar análises e responder no assistente | **Consentimento** (I) |
+| Ações da administração (e-mail da conta, ação, data) | PostgreSQL `admin_actions` | Registro das operações do controlador (art. 37) | Obrigação legal (II) |
 
 Nenhum dado sensível (art. 5º, II) é tratado intencionalmente. O usuário não deve
 inserir dados de saúde, biometria etc. nos campos livres.
@@ -34,6 +35,10 @@ significa "aceite não registrado", nunca "aceitou"**.
   para ler os lançamentos. O arquivo não é guardado pelo Norby nem entra no
   histórico da conversa. Junto vai o nome cadastrado do titular da conta, só
   para distinguir transferências entre contas próprias.
+- **Brevo (e-mail transacional):** recebe o endereço do destinatário e o texto da
+  recuperação de senha e do aviso de troca de e-mail.
+- **Stripe (pagamento):** recebe os dados de quem assina, digitados no ambiente
+  dela. O Norby guarda só identificadores, datas e a situação da assinatura.
 - **Infraestrutura de hospedagem** (banco e backend): processamento necessário à
   prestação do serviço.
 
@@ -56,7 +61,8 @@ goals/transferências/refresh_tokens garante que nada fica órfão). Ver
 ## 4. Retenção
 
 Dados retidos enquanto a conta existir. Após a exclusão, não há backup de
-recuperação no escopo atual do projeto.
+recuperação no escopo atual do projeto. Sobra só a tabela `admin_actions`, que não
+tem purga e não entra na exportação.
 
 ## 5. Pendências conhecidas (futuro)
 
