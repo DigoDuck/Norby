@@ -41,7 +41,7 @@ alembic revision -m "descricao"                             # nova migration (pr
 uv pip compile --universal --python-version 3.12 requirements.txt -o requirements.lock
 uv pip compile --universal --python-version 3.12 requirements-dev.txt -o requirements-dev.lock
 uv pip install -r requirements-dev.lock                     # deps + ferramentas de dev/CI
-pip-audit -r requirements.lock                               # audit de vulnerabilidades
+pip-audit -r requirements.lock --ignore-vuln CVE-2026-137940   # audit; o porquê da exceção está no ci.yml
 ```
 Banco de teste (uma vez, apenas em dev): criar um banco `norby_test` no Postgres local usando um usuário com permissão de criar bancos. Essa permissão é específica do ambiente de desenvolvimento — não replicar em produção.
 
@@ -161,6 +161,17 @@ Ver `docs/agents/domain.md`.
 - **NUNCA** adicione assinatura, atribuição ou selo de IA em corpo de PR,
   descrição de issue ou qualquer texto gerado — nada de "Generated with", link
   para claude.com ou similar.
+
+## Encerramento (datas em `frontend/src/lib/encerramento.js`)
+
+O Norby sai do ar em 22/02/2027 e os dados são apagados em 22/03/2027. A partir de
+11/01/2027 a faixa aparece e o login esconde o cadastro sozinhos, mas **a tela não
+fecha nada no servidor**: no mesmo dia, no Railway, `SIGNUP_ENABLED=false`,
+`PAYWALL_ENABLED=false` e `STRIPE_PRICE_ID` vazio. Sem isso a API continua criando
+conta e vendendo o Premium.
+
+Os dois booleanos querem `false` puro. Vazio, `"false"` com aspas ou `não` derrubam
+o boot.
 
 ## Deploy (produção)
 
