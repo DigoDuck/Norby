@@ -219,7 +219,7 @@ async def test_an_already_ended_subscription_does_not_block_the_deletion(
 
 
 @pytest.mark.asyncio
-@pytest.mark.parametrize("status_no_stripe", ["active", "past_due", None])
+@pytest.mark.parametrize("status_no_stripe", ["active", "past_due", "trialing", None])
 async def test_a_subscription_that_may_still_charge_blocks_the_deletion(
     make_auth_client, client, db_session, mongo, monkeypatch, status_no_stripe
 ):
