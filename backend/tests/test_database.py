@@ -20,3 +20,15 @@ async def test_the_first_query_after_the_database_slept_works(monkeypatch, db_se
             assert await conn.scalar(text("SELECT 1")) == 1
     finally:
         await engine.dispose()
+
+
+async def test_the_dashboard_burst_fits_in_the_pool():
+    """O dashboard dispara 14 pedidos juntos; o que passa do pool é fechado e reaberto toda vez."""
+    conexoes = [await engine.connect() for _ in range(14)]
+    for conn in conexoes:
+        await conn.close()
+
+    try:
+        assert engine.pool.checkedin() == 14
+    finally:
+        await engine.dispose()
