@@ -15,6 +15,10 @@ engine = create_async_engine(
     echo=False,  # True em desenvolvimento pra ver SQL no terminal para debugar
     pool_size=10,
     max_overflow=20,
+    # O Neon gratuito dorme com 5 minutos sem uso e fecha as conexões do lado dele. Trocar as
+    # que passaram de 4 evita o 500 no primeiro pedido depois do sono. O `pool_pre_ping`
+    # também evitaria, mas soma três idas ao banco a cada pedido.
+    pool_recycle=240,
     connect_args=connect_args,
 )
 
