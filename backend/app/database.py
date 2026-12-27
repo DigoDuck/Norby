@@ -13,8 +13,12 @@ connect_args = {"ssl": True} if settings.database_ssl_required else {}
 engine = create_async_engine(
     settings.async_database_url,  # normaliza para o driver asyncpg (ver config.py)
     echo=False,  # True em desenvolvimento pra ver SQL no terminal para debugar
-    pool_size=10,
-    max_overflow=20,
+    pool_size=15,  # o dashboard dispara 14 pedidos juntos, e abrir conexão custa ~20 idas ao banco
+    max_overflow=15,
+    # O Neon gratuito dorme com 5 minutos sem uso e fecha as conexões do lado dele. Trocar as
+    # que passaram de 4 evita o 500 no primeiro pedido depois do sono. O `pool_pre_ping`
+    # também evitaria, mas soma três idas ao banco a cada pedido.
+    pool_recycle=240,
     connect_args=connect_args,
 )
 
